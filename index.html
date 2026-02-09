@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SQC Technical Club & Robotics</title>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+
+    body {
+      background: #f4f7fb;
+      color: #222;
+    }
+
+    header {
+      background: linear-gradient(135deg, #6a9cff, #8fd3f4);
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    section {
+      padding: 60px 8%;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 2.2rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,.08);
+      transition: transform .4s, box-shadow .4s;
+      text-align: center;
+    }
+
+    .card:hover {
+      transform: translateY(-12px) scale(1.03);
+      box-shadow: 0 30px 60px rgba(0,0,0,.15);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 16px;
+    }
+
+    button {
+      background: linear-gradient(135deg, #6a9cff, #8fd3f4);
+      border: none;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    button:hover { opacity: .9; }
+
+    /* Modal */
+    #chichiModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.6);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-box {
+      background: white;
+      width: 90%;
+      max-width: 900px;
+      border-radius: 26px;
+      padding: 30px;
+      animation: fadeIn .5s ease;
+      position: relative;
+      overflow-y: auto;
+      max-height: 90vh;
+    }
+
+    .close {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    footer {
+      background: #111;
+      color: #aaa;
+      text-align: center;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Login Screen -->
+<div id="loginScreen" style="position:fixed;inset:0;background:linear-gradient(135deg,#eaf1ff,#f7fbff);display:flex;align-items:center;justify-content:center;z-index:10000;">
+  <div style="background:white;padding:40px 35px;border-radius:26px;width:100%;max-width:380px;box-shadow:0 30px 60px rgba(0,0,0,.15);animation:fadeIn .6s ease;">
+    <h2 style="text-align:center;margin-bottom:10px;">SQC Login</h2>
+    <p style="text-align:center;color:#666;margin-bottom:25px;">Welcome to SQC Technical Club</p>
+    <input id="username" type="text" placeholder="Username" style="width:100%;padding:12px 16px;margin-bottom:15px;border-radius:14px;border:1px solid #ccc;" />
+    <input id="password" type="password" placeholder="Password" style="width:100%;padding:12px 16px;margin-bottom:20px;border-radius:14px;border:1px solid #ccc;" />
+    <button style="width:100%;" onclick="login()">Sign In</button>
+  </div>
+</div>
+
+
+<header>
+  <h1>SQC Technical Club</h1>
+  <p>Innovation • Robotics • Artificial Intelligence</p>
+</header>
+
+<section>
+  <h2>Robotics Projects</h2>
+  <div class="cards">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d" alt="Autonomous Robot">
+      <h3>Autonomous Robot</h3>
+      <p>Self-navigation robot using online-mapped sensors, LiDAR concepts, and AI path planning.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc" alt="Industrial Robotic Arm">
+      <h3>Industrial Robotic Arm</h3>
+      <p>Industry-grade robotic arm inspired by modern factory automation systems.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1603398938378-e54f52b3a1e5" />
+      <h3>Chichi – AI Robot</h3>
+      <p>AI-powered interactive humanoid robot.</p>
+      <button onclick="openChichi()">View Details</button>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>About SQC Technical Club</h2>
+  <p style="max-width:900px;margin:0 auto;font-size:1.05rem;line-height:1.8;text-align:center;">
+    The SQC Technical Club is a student-driven innovation hub focused on Robotics, Artificial Intelligence,
+    Internet of Things (IoT), and emerging technologies. Our mission is to bridge the gap between
+    theoretical knowledge and real-world applications by encouraging hands-on learning, teamwork,
+    and creative problem-solving.
+  </p>
+</section>
+
+<section>
+  <h2>Our Domains</h2>
+  <div class="cards">
+    <div class="card"><h3>Robotics</h3><p>Design, build, and program robots for automation, navigation, and interaction.</p></div>
+    <div class="card"><h3>Artificial Intelligence</h3><p>Machine learning, computer vision, NLP, and intelligent decision systems.</p></div>
+    <div class="card"><h3>IoT</h3><p>Smart devices, sensors, cloud connectivity, and real-time monitoring systems.</p></div>
+    <div class="card"><h3>Web & App Development</h3><p>Modern websites and applications using latest frontend and backend technologies.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Activities & Achievements</h2>
+  <div class="cards">
+    <div class="card"><h3>Workshops</h3><p>Hands-on sessions on robotics, AI tools, coding, and electronics.</p></div>
+    <div class="card"><h3>Hackathons</h3><p>Participation and wins in inter-college and national-level hackathons.</p></div>
+    <div class="card"><h3>Projects</h3><p>Real-world problem-solving projects like Chichi AI Robot and automation systems.</p></div>
+    <div class="card"><h3>Collaborations</h3><p>Collaboration with faculty, industry mentors, and tech communities.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Why Join SQC?</h2>
+  <div class="cards">
+    <div class="card"><p>✔ Practical learning beyond classroom</p></div>
+    <div class="card"><p>✔ Exposure to latest technologies</p></div>
+    <div class="card"><p>✔ Teamwork & leadership skills</p></div>
+    <div class="card"><p>✔ Portfolio & career growth</p></div>
+  </div>
+</section>
+
+<!-- Chichi Modal -->
+<div id="chichiModal" onclick="closeChichi()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <span class="close" onclick="closeChichi()">✖</span>
+    <h2>Chichi – AI Robot</h2>
+    <img src="https://images.unsplash.com/photo-1581091012184-5c2b7c1d7b9f" alt="Chichi AI Robot" style="width:100%;max-height:320px;object-fit:cover;border-radius:20px;margin:20px 0;" />
+    <p>Chichi is an advanced AI robot designed for human–robot interaction.</p>
+
+    <h3>Key Features</h3>
+    <ul>
+      <li>Voice Recognition & Speech Response</li>
+      <li>Face Detection & Tracking</li>
+      <li>Machine Learning Decision Logic</li>
+      <li>Sensor-based Environment Awareness</li>
+    </ul>
+
+    <h3>Tech Stack</h3>
+    <p>Python • OpenCV • TensorFlow • Arduino • Raspberry Pi</p>
+
+    <h3>Gallery (Online References)</h3>
+    <div class="cards">
+      <div class="card"><img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45" alt="Chichi Robot Online Ref"></div>
+      <div class="card"><img src="https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0" alt="AI Robot Concept"></div>
+      <div class="card"><img src="https://images.unsplash.com/photo-1531746790731-6c087fecd65a" alt="Humanoid Robot"></div>
+    </div>
+  </div>
+</div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 SQC Technical Club | Robotics & AI</p>
+</footer>
+
+<script>
+  function login() {
+    // simple demo login: allow any credentials
+    var screen = document.getElementById('loginScreen');
+    if (!screen) return;
+    screen.style.opacity = '0';
+    setTimeout(function () {
+      screen.style.display = 'none';
+    }, 300);
+  }
+
+
+  function openChichi() {
+    document.getElementById('chichiModal').style.display = 'flex';
+  }
+
+  function closeChichi() {
+    document.getElementById('chichiModal').style.display = 'none';
+  }
+
+  // Safety test cases
+  console.assert(typeof login === 'function', 'login should be defined');
+  console.assert(typeof openChichi === 'function', 'openChichi should be defined');
+  console.assert(typeof closeChichi === 'function', 'closeChichi should be defined');
+</script>
+
+</body>
+</html>
