@@ -94,7 +94,7 @@ This project is suitable for:
 ---
 
 ## 👨‍💻 Developed By
-
+VAIBHAV JINDAL
 **SQC Technical Club**  
 Robotics & Artificial Intelligence Team
 
